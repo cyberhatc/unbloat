@@ -1,64 +1,74 @@
-# UNBLOAT — Devpost Submission
+# UNBLOAT: Devpost Submission
 
 ## Track
 **One-Button Wonder** (also satisfies **100KB Club** and **Offline Survival**)
 
 ## Final file size
-- `index.html`: **15.27 KB** (15635 bytes) minified
-- Gzip -9: 6.01 KB
-- Zero external assets / zero network requests
+- `index.html`: **17.63 KB** (18057 bytes) minified, single file
+- Gzip -9: 7.19 KB
+- Zero external assets, zero network requests
+- Live: https://cyberhatc.github.io/unbloat/
+- Code: https://github.com/cyberhatc/unbloat
 
 ## Project description (ready to paste)
 
 ### Inspiration
-Modern websites can feel like they take 50 MB to show a cookie banner. UNBLOAT turns that frustration into a tiny arcade game: the web page is bloated, and you are the delete key.
+Modern websites can weigh 50 MB just to show a cookie banner. This hackathon asked for under 100 KB, so I made the web's bloat the enemy: UNBLOAT is a tiny arcade game where the page is bloated and you are the delete key.
 
 ### What it does
-UNBLOAT is a one-button browser game. You start on a chaotic, bloated page at **50.0 MB**. Cookie banners, newsletter popups, chat widgets, and autoplay ads keep spawning and making the page heavier. A scanner sweeps across the screen; press the **one button** (Space / Enter / click / tap) when the scanner is over junk to delete it. Delete enough bloat to shrink the page below **100 KB** to win. If the page hits **100 MB**, you get an OUT OF MEMORY tab crash. A green "Accept all (recommended)" trap punishes bad timing by adding +5 MB.
+You start on a chaotic page that weighs **50 MB**. Cookie banners, newsletter popups, chat widgets, autoplay ads, captchas and fake "PC INFECTED" warnings keep spawning, and every one makes the page heavier. A scanner sweeps across the screen. With the **one button** (Space / Enter / click / tap) you delete everything under the scanner. Get the page below **100 KB** to win. If it reaches 100 MB, the tab crashes.
 
-As the weight drops, the page visually unbloats from garish clutter to clean minimalist black-and-white. The win screen reveals the punchline: the game itself is only ~15.3 KB.
+The whole idea is that the *game itself* behaves like a web page:
+- **Heavy page = laggy game.** Above 60 MB the scanner stutters and a live FPS counter drops. As you clean up, it gets smooth again.
+- **The page unbloats as you win.** It goes from garish neon, to muted, to clean, to pure white and black. The soundtrack thins out with it, from chaotic chiptune to a single note.
+- **Traps and decisions.** A friendly green "Accept all (recommended)" card adds +4 MB if you delete it. Captchas need two presses. Infected popups breed new popups.
+- **The punchline:** the win screen reveals this game's own size and that about 2893 copies of it would fit in one 50 MB page.
+
+There is also a Hard Mode, ranks (Bloat Intern to Minimalist Monk), and saved best score and time.
 
 ### How I built it
-- Single `index.html` with inline CSS/JS, rendered on `<canvas>`
-- Vanilla JS (no frameworks/libraries), system fonts only
-- Web Audio API oscillators for synth SFX (no audio files)
-- One shared input action for keyboard, mouse, and touch
-- A small build script (`build.sh`) minifies with `html-minifier-terser`, injects the final byte size into the ending screen, and reports raw + gzip size
+- One `index.html` with inline CSS/JS, rendered on `<canvas>`, vanilla JS, system fonts only
+- Web Audio API oscillators for every sound and the procedural soundtrack (no audio files)
+- One shared input action for keyboard, mouse and touch
+- `build.sh` minifies with `html-minifier-terser`, injects the real byte size into the game, reports raw and gzip size, and fails the build if any external URL sneaks in
+- Balance tuned with a bot simulation in headless Chromium (win rates and timings across skill levels, idle loss time, mobile and desktop)
 
 ### Constraints met
-- **One-Button Wonder:** exactly one interactive control (Space/Enter/click/tap all do the same action). No menus, toggles, settings, or links.
-- **100KB Club:** final shipped `index.html` is 15.27 KB.
-- **Offline Survival:** works 100% offline from `file://` with zero network requests.
+- **One-Button Wonder:** exactly one control. Space/Enter/click/tap are the same action. No menus, toggles, settings or links. Even restart is the same button.
+- **100KB Club:** shipped `index.html` is 17.63 KB.
+- **Offline Survival:** single standalone file, works from `file://` with zero network requests.
 
 ### How to run
-Open `index.html` in any modern browser (or use the GitHub Pages link). No install, no server required.
+Open the live link, or download `index.html` and open it in any modern browser. No install, no server.
+
+## Why it fits the judging criteria
+- **Creativity and originality:** the game mocks the exact problem the hackathon is about, and the lag/unbloat mechanics make the theme playable instead of just decorative.
+- **Constraint mastery:** satisfies all three tracks at once at 17.63 KB, and shows its own size.
+- **Execution and polish:** responsive canvas, touch and keyboard, screen shake, particles, combo feedback, procedural music, reduced-motion support.
+- **Fun and utility:** 60 to 120 second rounds, a hard mode, and a punchline people want to show friends.
 
 ## 2-minute demo video script
 
-**0:00–0:15 — Hook (bloated page)**
-- Show the title screen / opening play state: garish colors, popups everywhere, HUD reads `PAGE WEIGHT: 50.0 MB`.
+**0:00-0:15 Hook**
+- Show the title screen, then the first seconds of play: neon page, popups, `PAGE WEIGHT 50.0 MB`.
 - Say: "The modern web is bloated. So I made a game about deleting it."
 
-**0:15–0:35 — One-button explanation**
-- Say: "This is UNBLOAT, built for One-Button Wonder. There is only one control: Space, Enter, click, or tap — they all do the same thing."
-- Point at the scanner bar sweeping across the screen.
-- Say: "Press when the scanner is over a popup to delete it."
+**0:15-0:35 One button**
+- Say: "This is UNBLOAT, my entry for One-Button Wonder. There is exactly one control. Space, Enter, click or tap are all the same button."
+- Point at the scanner. Say: "Press when it covers junk."
 
-**0:35–1:05 — Gameplay + trap**
-- Play for a few seconds, deleting popups. Show weight dropping and combo/miss feedback.
-- Deliberately hit or almost hit the green "Accept all (recommended)" card.
-- Say: "The green trap looks helpful, but it adds 5 MB. Timing matters."
+**0:35-1:05 Gameplay and tricks**
+- Delete several popups with one press to show the combo.
+- Almost hit the green "Accept all (recommended)" card. Say: "This one looks helpful. It adds weight."
+- Show the captcha needing two presses.
 
-**1:05–1:30 — The unbloat transformation**
-- Show the page getting cleaner as weight drops (garish -> muted -> clean -> minimalist).
-- Say: "As the page loses weight, the UI literally unbloats."
-- Reach the win screen.
+**1:05-1:35 The page is the game**
+- Let the weight get high: point at the FPS counter dropping and the scanner stuttering. Say: "A heavy page lags. Even the game lags."
+- Clean up and show the page unbloating from neon to white while the music thins out.
 
-**1:30–1:50 — File-size reveal + tracks**
-- Zoom in on the win screen: `Final weight: <100 KB` and `This game: ~15.3 KB`.
-- Say: "The punchline: the whole game is a single HTML file, about 15.3 KB, with no libraries, no assets, and zero network requests."
-- Say: "It qualifies for One-Button Wonder, 100KB Club, and Offline Survival."
+**1:35-1:55 Reveal**
+- Reach the win screen. Say: "Final weight under 100 KB. And this whole game is 17.63 KB, one file, zero requests. About 2893 copies would fit in a single 50 MB web page."
+- Say: "It covers One-Button Wonder, 100KB Club and Offline Survival."
 
-**1:50–2:00 — Outro**
-- Quick restart tap to show instant replay / hard mode.
-- Say: "One button. One file. Zero bloat. That's UNBLOAT."
+**1:55-2:00 Outro**
+- Press the button once more for Hard Mode. Say: "One button. One file. Zero bloat."
