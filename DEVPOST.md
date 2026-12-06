@@ -4,8 +4,8 @@
 **One-Button Wonder** (also satisfies **100KB Club** and **Offline Survival**)
 
 ## Final file size
-- `index.html`: **17.63 KB** (18057 bytes) minified, single file
-- Gzip -9: 7.19 KB
+- `index.html`: **18.46 KB** (18901 bytes) minified, single file
+- Gzip -9: 7.53 KB
 - Zero external assets, zero network requests
 - Live: https://cyberhatc.github.io/unbloat/
 - Code: https://github.com/cyberhatc/unbloat
@@ -22,7 +22,7 @@ The whole idea is that the *game itself* behaves like a web page:
 - **Heavy page = laggy game.** Above 60 MB the scanner stutters and a live FPS counter drops. As you clean up, it gets smooth again.
 - **The page unbloats as you win.** It goes from garish neon, to muted, to clean, to pure white and black. The soundtrack thins out with it, from chaotic chiptune to a single note.
 - **Traps and decisions.** A friendly green "Accept all (recommended)" card adds +4 MB if you delete it. Captchas need two presses. Infected popups breed new popups.
-- **The punchline:** the win screen reveals this game's own size and that about 2893 copies of it would fit in one 50 MB page.
+- **The punchline:** the win screen reveals this game's own size and that about 2768 copies of it would fit in one 50 MB page.
 
 There is also a Hard Mode, ranks (Bloat Intern to Minimalist Monk), and saved best score and time.
 
@@ -35,7 +35,7 @@ There is also a Hard Mode, ranks (Bloat Intern to Minimalist Monk), and saved be
 
 ### Constraints met
 - **One-Button Wonder:** exactly one control. Space/Enter/click/tap are the same action. No menus, toggles, settings or links. Even restart is the same button.
-- **100KB Club:** shipped `index.html` is 17.63 KB.
+- **100KB Club:** shipped `index.html` is 18.46 KB.
 - **Offline Survival:** single standalone file, works from `file://` with zero network requests.
 
 ### How to run
@@ -43,7 +43,7 @@ Open the live link, or download `index.html` and open it in any modern browser. 
 
 ## Why it fits the judging criteria
 - **Creativity and originality:** the game mocks the exact problem the hackathon is about, and the lag/unbloat mechanics make the theme playable instead of just decorative.
-- **Constraint mastery:** satisfies all three tracks at once at 17.63 KB, and shows its own size.
+- **Constraint mastery:** satisfies all three tracks at once at 18.46 KB, and shows its own size.
 - **Execution and polish:** responsive canvas, touch and keyboard, screen shake, particles, combo feedback, procedural music, reduced-motion support.
 - **Fun and utility:** 60 to 120 second rounds, a hard mode, and a punchline people want to show friends.
 
@@ -67,7 +67,7 @@ Open the live link, or download `index.html` and open it in any modern browser. 
 - Clean up and show the page unbloating from neon to white while the music thins out.
 
 **1:35-1:55 Reveal**
-- Reach the win screen. Say: "Final weight under 100 KB. And this whole game is 17.63 KB, one file, zero requests. About 2893 copies would fit in a single 50 MB web page."
+- Reach the win screen. Say: "Final weight under 100 KB. And this whole game is 18.46 KB, one file, zero requests. About 2768 copies would fit in a single 50 MB web page."
 - Say: "It covers One-Button Wonder, 100KB Club and Offline Survival."
 
 **1:55-2:00 Outro**

@@ -11,9 +11,9 @@ A one-button browser game about the bloated web. Delete cookie banners, popups, 
 
 ## Final size
 
-- `index.html` (minified, shipped): **17.63 KB** (18057 bytes)
-- Gzip -9: **7.19 KB** (7363 bytes)
-- A 50 MB bloated page could hold about **2893** copies of this game.
+- `index.html` (minified, shipped): **18.46 KB** (18901 bytes)
+- Gzip -9: **7.53 KB** (7709 bytes)
+- A 50 MB bloated page could hold about **2768** copies of this game.
 - Single file, no assets, no libraries, zero network requests.
 
 ## How to play

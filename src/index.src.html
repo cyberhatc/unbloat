@@ -60,7 +60,7 @@ const S = {
   mode:'title', clock:0, weight:T.start, t:0, score:0, combo:0, bestCombo:0, deleted:0,
   best:0, bestT:0, spawnAcc:0, scanX:0, scanDir:1, scanSpeed:T.scan, lagAcc:0, fps:60,
   cooldown:0, popups:[], parts:[], floats:[], shake:0, flash:0, hard:false,
-  lock:0, mt:0, mi:0, endT:0, newBest:false, newBestT:false, alarm:0
+  lock:0, mt:0, mi:0, endT:0, newBest:false, newBestT:false, alarm:0, ms:0
 };
 
 // ---------------- helpers ----------------
@@ -100,6 +100,7 @@ function phase(){
   return w>=40?0 : w>=10?1 : w>=1?2 : 3;
 }
 const BG = [[42,[26,0,51]],[34,[43,43,58]],[12,[43,43,58]],[8,[244,244,240]],[1,[244,244,240]],[0.3,[255,255,255]]];
+const MILE=[[40,'TRACKERS BLOCKED!'],[10,'FONTS UNLOADED!'],[1,'CSS PURGED!'],[0.2,'ALMOST ZEN...']];
 function bgColor(w){
   if(w>=BG[0][0]) return BG[0][1];
   for(let i=0;i<BG.length-1;i++){
@@ -114,8 +115,9 @@ function reset(hard){
     mode:'play', weight:hard?T.startHard:T.start, t:0, score:0, combo:0, bestCombo:0, deleted:0,
     spawnAcc:0, scanX:VW*0.2, scanDir:1, scanSpeed:hard?T.scanHard:T.scan, lagAcc:0, fps:60,
     cooldown:0, popups:[], parts:[], floats:[], shake:0, flash:0, hard:!!hard,
-    lock:0, mt:0, mi:0, endT:0, newBest:false, newBestT:false, alarm:0
+    lock:0, mt:0, mi:0, endT:0, newBest:false, newBestT:false, alarm:0, ms:0
   });
+  document.title='UNBLOAT - deleting bloat...';
   for(let i=0;i<5;i++) spawn(true);
 }
 
@@ -203,6 +205,7 @@ function press(){
     const base = 220+Math.min(S.combo,12)*40;
     beep(base,0.06,'square',0.05);
     if(S.combo>1) beep(base*1.5,0.06,'sine',0.04);
+    if(S.combo>=6) addFloat('CLEAN SWEEP!', bx+bw/2, VH*0.3, '#ffd36a');
   } else if(trapHit){
     S.shake = RM?0:8;
   }
@@ -222,11 +225,14 @@ function win(){
   if(S.score>S.best){ S.best=S.score; S.newBest=true; }
   if(!S.hard && (!S.bestT || S.t<S.bestT)){ S.bestT=S.t; S.newBestT=true; }
   save();
+  document.title='UNBLOATED! '+SZ+' KB';
+  for(let i=0;i<20;i++) burst(R(VW*0.15,VW*0.85),R(VH*0.15,VH*0.75),['#0a6','#7dff9a','#ffd36a','#6cf','#111'][i%5],3);
   [440,550,660,880].forEach((f,i)=>setTimeout(()=>beep(f,0.1,'sine',0.05), i*90));
 }
 function lose(){
   S.mode='lose'; S.lock=0.9; S.endT=S.t;
   if(S.score>S.best){ S.best=S.score; S.newBest=true; save(); }
+  document.title='TAB CRASHED - OUT OF MEMORY';
   beep(60,0.25,'sawtooth',0.07);
   setTimeout(()=>beep(40,0.3,'square',0.05),100);
 }
@@ -291,6 +297,13 @@ function update(dt){
     if(k!=='trap') growth += T.growPer*gm*dt;
   }
   S.weight += growth;
+
+  // milestones
+  while(S.ms < MILE.length && S.weight <= MILE[S.ms][0]){
+    addFloat(MILE[S.ms][1], VW/2, VH*0.35, '#7dff9a');
+    beep(520+S.ms*120,0.08,'sine',0.04);
+    S.ms++;
+  }
 
   // music + alarm
   music(dt);
@@ -398,6 +411,10 @@ function draw(){
     const g=X.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*0.2,VW/2,VH/2,Math.max(VW,VH)*0.7);
     g.addColorStop(0,'rgba(255,0,0,0)'); g.addColorStop(1,'rgba(255,0,0,'+a+')');
     X.fillStyle=g; X.fillRect(-10,-10,VW+20,VH+20);
+    if(!RM && Math.random()<a){
+      X.fillStyle='rgba(255,40,40,0.12)';
+      for(let i=0;i<3;i++) X.fillRect(R(0,VW),R(hudH(),VH),R(40,180),R(2,8));
+    }
   }
   X.restore();
 }
@@ -455,7 +472,8 @@ function drawHUD(light){
   X.strokeStyle = light?'#222':'rgba(255,255,255,0.3)'; X.lineWidth=1.5; X.strokeRect(pad,pad,VW-pad*2,hh);
   const fg = light?'#1a1a1a':'#f0f0f0';
   X.fillStyle=fg; X.font='bold 12px monospace';
-  X.fillText('PAGE WEIGHT'+(S.hard?' [HARD]':''), pad+10, pad+17);
+  const lbl=['BLOATED','HEAVY','CLEAN','ZEN'][phase()];
+  X.fillText('PAGE WEIGHT: '+lbl+(S.hard?' [HARD]':''), pad+10, pad+17);
   X.fillStyle = S.weight>85?'#ff4d4d':(S.weight>40?(light?'#c0392b':'#ffcc55'):(light?'#1a7a3a':'#7dff9a'));
   X.font='bold 18px monospace';
   X.fillText(fmtWeight(S.weight), pad+10, pad+38);
@@ -470,7 +488,7 @@ function drawHUD(light){
 
   X.fillStyle=fg; X.font='10px monospace'; X.textAlign='right';
   const r=VW-pad-10;
-  X.fillText('DELETED '+S.deleted, r, pad+14);
+  X.fillText('DEL '+S.deleted+'  T '+S.t.toFixed(1)+'s', r, pad+14);
   X.fillText('COMBO x'+Math.max(1,S.combo), r, pad+26);
   X.fillStyle = S.fps<30?'#ff6b6b':fg;
   X.fillText('FPS '+Math.max(1,Math.min(60,S.fps)), r, pad+38);
@@ -523,7 +541,7 @@ function drawWin(){
   const cx=VW/2, cy=VH/2;
   X.textAlign='center'; X.fillStyle='#111';
   X.font='bold 44px monospace'; X.fillText('UNBLOATED',cx,cy-112);
-  X.font='15px monospace'; X.fillText('Final weight: '+fmtWeight(S.weight),cx,cy-78);
+  X.font='15px monospace'; X.fillText('Final weight: '+fmtWeight(S.weight)+'  (from 50 MB)',cx,cy-78);
   X.font='bold 18px monospace'; X.fillStyle='#0a6';
   X.fillText('This game: '+SZ+' KB',cx,cy-50);
   X.font='12px monospace'; X.fillStyle='#333';
@@ -537,7 +555,7 @@ function drawWin(){
   X.font='bold 14px monospace'; X.fillStyle = S.lock>0?'#aaa':'#0a6';
   X.fillText('Press the button for HARD MODE',cx,cy+104);
   X.font='11px monospace'; X.fillStyle='#666';
-  X.fillText('One button. One file. Zero bloat.',cx,cy+128);
+  X.fillText('1 file | 1 button | '+SZ+' KB | 0 requests',cx,cy+128);
   X.textAlign='left';
 }
 
@@ -545,15 +563,17 @@ function drawLose(){
   X.fillStyle='rgba(20,0,0,0.88)'; X.fillRect(0,0,VW,VH);
   const cx=VW/2, cy=VH/2;
   X.textAlign='center';
-  X.fillStyle='#ff6b6b'; X.font='bold 34px monospace'; X.fillText('OUT OF MEMORY',cx,cy-80);
-  X.font='16px monospace'; X.fillText('TAB CRASHED',cx,cy-54);
-  X.font='28px monospace'; X.fillStyle='#9ad0ff'; X.fillText(':(',cx,cy-10);
+  X.fillStyle='#ff6b6b'; X.font='bold 34px monospace'; X.fillText('OUT OF MEMORY',cx,cy-86);
+  X.font='16px monospace'; X.fillText('TAB CRASHED',cx,cy-60);
+  X.font='28px monospace'; X.fillStyle='#9ad0ff'; X.fillText(':(',cx,cy-16);
+  X.font='12px monospace'; X.fillStyle='#f99';
+  X.fillText('Error: TooMuchBloatException',cx,cy+10);
   X.font='13px monospace'; X.fillStyle='#ccc';
-  X.fillText('Your tab ate too much bloat.',cx,cy+24);
-  X.fillText('Deleted '+S.deleted+'  |  Combo x'+Math.max(1,S.bestCombo),cx,cy+48);
-  X.fillText('Score '+S.score+(S.newBest?' (NEW BEST!)':'  (best '+S.best+')'),cx,cy+68);
+  X.fillText('Your tab ate too much bloat.',cx,cy+32);
+  X.fillText('Deleted '+S.deleted+'  |  Combo x'+Math.max(1,S.bestCombo)+'  |  '+S.endT.toFixed(1)+'s',cx,cy+54);
+  X.fillText('Score '+S.score+(S.newBest?' (NEW BEST!)':'  (best '+S.best+')'),cx,cy+74);
   X.font='bold 14px monospace'; X.fillStyle = S.lock>0?'#7a6a40':'#ffd36a';
-  X.fillText('Press the button to try again',cx,cy+106);
+  X.fillText('Press the button to try again',cx,cy+110);
   X.textAlign='left';
 }
 
